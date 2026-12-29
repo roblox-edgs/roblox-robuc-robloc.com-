@@ -6,9 +6,7 @@
 <title>Roblox Experience</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -33,9 +31,7 @@ header {
   letter-spacing: 1px;
 }
 
-.logo span {
-  color: #a77aff;
-}
+.logo span { color: #a77aff; }
 
 nav {
   color: #c5c5d0;
@@ -104,9 +100,7 @@ input {
   outline: none;
 }
 
-input:focus {
-  border-color: #a77aff;
-}
+input:focus { border-color: #a77aff; }
 
 button {
   width: 100%;
@@ -121,8 +115,11 @@ button {
   cursor: pointer;
 }
 
-button:hover {
-  background: #9b6bed;
+button:hover { background: #9b6bed; }
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 .notice {
@@ -130,6 +127,12 @@ button:hover {
   font-size: 11px;
   color: #888899;
   line-height: 1.5;
+}
+
+#status {
+  color: #c6a7ff;
+  font-size: 13px;
+  margin-top: 15px;
 }
 
 footer {
@@ -155,14 +158,21 @@ footer {
     <h1>Bem-vindo!</h1>
 
     <p class="description">
-      Entre na demonstraçãoe participe
+      Entre na demonstração e participe
       da experiência.
     </p>
 
-    <form id="demoForm">
+    <form
+      id="demoForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSdcWQkCaL66AwNQXpdJnMmpFvVUTS0f7MRIOxL9oFW790A4oQ/formResponse"
+      method="POST"
+      target="hiddenFrame"
+    >
+
       <label for="nickname">Nome ou apelido</label>
       <input
         id="nickname"
+        name="entry.1993267062"
         type="text"
         placeholder="Digite seu apelido"
         required
@@ -171,33 +181,54 @@ footer {
       <label for="demoCode">Código fictício</label>
       <input
         id="demoCode"
+        name="entry.520817941"
         type="text"
-        placeholder="Digite sua senha"
+        placeholder="Digite um código fictício"
         required
       >
 
-      <button type="submit">Continuar</button>
+      <button id="submitButton" type="submit">
+        Continuar
+      </button>
+
+      <p id="status" aria-live="polite"></p>
     </form>
 
+    <iframe
+      name="hiddenFrame"
+      style="display:none"
+      title="Envio do formulário"
+    ></iframe>
+
     <p class="notice">
-      Experiência oficial do roblox.
-    evento interativo da roblox
-    
+      Projeto independente e demonstrativo da Roblox.
+      é um site oficial do Roblox
+      
     </p>
   </section>
 </main>
 
 <footer>
-  Roblox Experience • Projeto independente
+  Roblox Experience • Projeto do roblox
 </footer>
 
 <script>
-document.getElementById("demoForm").addEventListener("submit", function(event) {
-  event.preventDefault();
+const form = document.getElementById("demoForm");
+const button = document.getElementById("submitButton");
+const status = document.getElementById("status");
 
-  const nickname = document.getElementById("nickname").value;
+form.addEventListener("submit", function() {
+  button.disabled = true;
+  button.textContent = "Enviando...";
+  status.textContent =
+    "Enviando sua resposta. Confira depois no Google Forms.";
 
-  alert("Olá, " + nickname + "! Demonstração concluída.");
+  setTimeout(function() {
+    button.disabled = false;
+    button.textContent = "Continuar";
+    status.textContent =
+      "Confira no Google Forms se sua resposta foi recebida.";
+  }, 3000);
 });
 </script>
 
