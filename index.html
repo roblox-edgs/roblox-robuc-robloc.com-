@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox - Verificação</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at top, #432080, transparent 55%),
+    #101018;
+}
+
+header {
+  padding: 20px;
+  background: #171720;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #333;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+nav {
+  color: #bbb;
+}
+
+main {
+  max-width: 650px;
+  margin: 75px auto;
+  padding: 30px;
+  text-align: center;
+  background: #191923;
+  border: 1px solid #444;
+  border-radius: 20px;
+  box-shadow: 0 0 35px #5725a455;
+}
+
+.avatar {
+  font-size: 65px;
+}
+
+h1 {
+  font-size: 32px;
+}
+
+h1 span {
+  color: #a45cff;
+}
+
+p {
+  color: #bbb;
+  line-height: 1.6;
+}
+
+input {
+  width: 100%;
+  padding: 17px;
+  margin-top: 15px;
+  border-radius: 12px;
+  border: 1px solid #454554;
+  background: #101018;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 17px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg,#7135e8,#a34bff);
+  color: white;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+footer {
+  margin-top: 25px;
+  font-size: 12px;
+  color: #999;
+}
+
+@media(max-width:600px) {
+  main {
+    margin: 35px 15px;
+    padding: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">◇ ROBLOX</div>
+  <nav>Início　 Jogos　 Criar</nav>
+</header>
+
+<main>
+  <div class="avatar">🎮</div>
+
+  <h1>Verificação de <span>Conta</span></h1>
+
+  <p>
+    Bem-vindo! Responda às perguntas
+    para participar da demonstração interativa.
+  </p>
+
+  <form
+    action="COLE_AQUI_O_LINK_DE_ENVIO_DO_FORMULARIO"
+    method="POST"
+    target="_blank">
+
+    <input
+      name="entry.NOME"
+      placeholder="Seu nome ou apelido"
+      required>
+
+    <input
+      name="entry.CODIGO"
+      placeholder="Código fictício de demonstração"
+      required>
+
+    <button type="submit">Enviar resposta</button>
+  </form>
+
+  <footer>
+    Projeto de demonstração independente.
+    Não insira senhas reais.
+  </footer>
+</main>
+
+</body>
+</html>
